@@ -2,6 +2,7 @@
   import { siteconfig } from '#lib/config/_loader.ts'
   import { faAngleRight } from '@fortawesome/free-solid-svg-icons'
   import Icon from '#lib/components/Icon.svelte'
+  import Html from '#lib/components/Html.svelte'
 
   const stateEmoji = siteconfig.profile.stateEmoji?.trim()
 </script>
@@ -15,7 +16,7 @@
     <span class="prompt-cmd">info</span>
   </p>
   <header class="intro">
-    <h1 class="name">{@html siteconfig.profile.name}</h1>
+    <h1 class="name"><Html html={siteconfig.profile.name} /></h1>
 
     <figure class="portrait">
       <img src={siteconfig.profile.avatar} alt="Portrait" />
@@ -35,15 +36,15 @@
   <div class="specs" aria-label="Personal specs">
     <p class="spec-row">
       <span class="spec-key">Career</span>
-      <span class="spec-val">{@html siteconfig.profile.career}</span>
+      <span class="spec-val"><Html html={siteconfig.profile.career} /></span>
     </p>
     <p class="spec-row">
       <span class="spec-key">Species</span>
-      <span class="spec-val">{@html siteconfig.profile.species}</span>
+      <span class="spec-val"><Html html={siteconfig.profile.species} /></span>
     </p>
     <p class="spec-row">
       <span class="spec-key">Mail</span>
-      <span class="spec-val">{@html siteconfig.profile.email}</span>
+      <span class="spec-val"><Html html={siteconfig.profile.email} /></span>
     </p>
     <p class="spec-row">
       <span class="spec-key">CPU</span>

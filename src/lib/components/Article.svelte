@@ -95,6 +95,8 @@
 </script>
 
 <script lang="ts">
+  import Html from '#lib/components/Html.svelte'
+
   export interface Props {
     title: string
     html: string
@@ -109,7 +111,7 @@
 
   <div class="body">
     <div class="prose">
-      {@html html}
+      <Html {html} />
     </div>
 
     {#if headings.length > 0}
