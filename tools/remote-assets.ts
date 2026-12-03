@@ -193,12 +193,6 @@ export function remoteAssets(options: RemoteAssetsOptions = {}): Plugin {
     },
     async transform(code, id) {
       return transformCode(code, id)
-    },
-    transformIndexHtml: {
-      order: 'pre',
-      async handler(code, ctx) {
-        return (await transformCode(code, ctx.filename))?.code
-      }
     }
   }
 }
