@@ -1,5 +1,5 @@
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
-import config from '$site-config'
+import config from '#site-config'
 
 export const siteconfig: Config = config
 

@@ -48,13 +48,13 @@ export default defineConfig({
       inlineStyleThreshold: 8192
     })
   ],
-  // `$site-config` points at the private config when it exists, otherwise at the bundled
+  // `#site-config` points at the private config when it exists, otherwise at the bundled
   // example (see `target()` above). Subpath imports in package.json cannot express that
   // fallback, so the alias lives in Vite's own resolver; the matching TypeScript mapping
   // is a `paths` fallback list in tsconfig.json.
   resolve: {
     alias: {
-      '$site-config': path.resolve(process.cwd(), target())
+      '#site-config': path.resolve(process.cwd(), target())
     }
   },
   build: {
