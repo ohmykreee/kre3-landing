@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { siteconfig } from '$lib/config/_loader'
-  import { getTerminal } from '$lib/utils/get-page-state.svelte'
+  import { siteconfig } from '#lib/config/_loader.ts'
+  import { getTerminal } from '#lib/utils/get-page-state.svelte.ts'
   import { flip } from 'svelte/animate'
   import { cubicOut } from 'svelte/easing'
 

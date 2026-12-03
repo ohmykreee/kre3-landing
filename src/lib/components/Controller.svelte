@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { siteconfig } from '$lib/config/_loader'
-  import { getBg, getTerminal } from '$lib/utils/get-page-state.svelte'
+  import { siteconfig } from '#lib/config/_loader.ts'
+  import { getBg, getTerminal } from '#lib/utils/get-page-state.svelte.ts'
   import { flip } from 'svelte/animate'
   import { cubicOut } from 'svelte/easing'
   import { fly } from 'svelte/transition'
@@ -8,11 +8,11 @@
   import Autoplay from 'embla-carousel-autoplay'
   import type { EmblaCarouselType } from 'embla-carousel'
   import type { Attachment } from 'svelte/attachments'
-  import Icon from '$lib/components/Icon.svelte'
+  import Icon from '#lib/components/Icon.svelte'
   import { faAngleLeft, faAngleRight } from '@fortawesome/free-solid-svg-icons'
-  import loop0 from '$lib/assets/click-to-open/loop0.webp'
-  import loop1 from '$lib/assets/click-to-open/loop1.webp'
-  import LoopImg from '$lib/components/LoopImg.svelte'
+  import loop0 from '#lib/assets/click-to-open/loop0.webp'
+  import loop1 from '#lib/assets/click-to-open/loop1.webp'
+  import LoopImg from '#lib/components/LoopImg.svelte'
 
   let currBg = $derived(siteconfig.profile.bg[getBg.index])
   let emblaApi: EmblaCarouselType | undefined

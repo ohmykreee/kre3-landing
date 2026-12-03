@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Article from '$lib/components/Article.svelte'
-  import Giscus from '$lib/components/Giscus.svelte'
+  import Article from '#lib/components/Article.svelte'
+  import Giscus from '#lib/components/Giscus.svelte'
   import type { PageData } from './$types'
 
   let { data }: { data: PageData } = $props()

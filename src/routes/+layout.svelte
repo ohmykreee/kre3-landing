@@ -1,21 +1,21 @@
 <script lang="ts">
-  import '$lib/styles/_variable.css'
-  import '@fontsource-variable/jetbrains-mono/wght'
-  import '@fontsource-variable/space-grotesk/wght'
+  import '#lib/styles/_variable.css'
+  import '@fontsource-variable/jetbrains-mono/wght.css'
+  import '@fontsource-variable/space-grotesk/wght.css'
 
-  import { siteconfig } from '$lib/config/_loader'
+  import { siteconfig } from '#lib/config/_loader.ts'
   import { fade } from 'svelte/transition'
   import { Tween } from 'svelte/motion'
   import { cubicOut } from 'svelte/easing'
-  import { getBg, getTerminal } from '$lib/utils/get-page-state.svelte'
+  import { getBg, getTerminal } from '#lib/utils/get-page-state.svelte.ts'
 
-  import ogimage from '$lib/assets/cover.jpg'
+  import ogimage from '#lib/assets/cover.jpg'
   import PreloadMono from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url'
   import PreloadDisplay from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url'
 
-  import Terminal from '$lib/components/Terminal.svelte'
-  import Footer from '$lib/components/Footer.svelte'
-  import Controller from '$lib/components/Controller.svelte'
+  import Terminal from '#lib/components/Terminal.svelte'
+  import Footer from '#lib/components/Footer.svelte'
+  import Controller from '#lib/components/Controller.svelte'
 
   let { children } = $props()
   let currBg = $derived(siteconfig.profile.bg[getBg.index])

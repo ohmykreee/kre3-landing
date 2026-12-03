@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { siteconfig } from '$lib/config/_loader'
-  import { getBg } from '$lib/utils/get-page-state.svelte'
-  import type { ProtfolioCollectionConfig } from '$lib/config/_loader'
+  import { siteconfig } from '#lib/config/_loader.ts'
+  import { getBg } from '#lib/utils/get-page-state.svelte.ts'
+  import type { ProtfolioCollectionConfig } from '#lib/config/_loader.ts'
   import PhotoSwipeLightbox from 'photoswipe/lightbox'
   import 'photoswipe/style.css'
-  import Icon from '$lib/components/Icon.svelte'
+  import Icon from '#lib/components/Icon.svelte'
   import { faExpand } from '@fortawesome/free-solid-svg-icons'
 
   interface Props {

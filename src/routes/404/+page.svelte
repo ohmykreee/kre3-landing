@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state'
   import { resolve } from '$app/paths'
-  import avatar from '$lib/assets/avatar.jpg'
+  import avatar from '#lib/assets/avatar.jpg'
 
   // This component is both the prerendered /404 page and the shared body used
   // by +error.svelte. On the page itself page.status is 200, so show 404; when

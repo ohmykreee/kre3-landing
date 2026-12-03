@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { siteconfig } from '$lib/config/_loader'
+  import { siteconfig } from '#lib/config/_loader.ts'
   import { faAngleRight } from '@fortawesome/free-solid-svg-icons'
-  import Icon from '$lib/components/Icon.svelte'
+  import Icon from '#lib/components/Icon.svelte'
 
   const stateEmoji = siteconfig.profile.stateEmoji?.trim()
 </script>

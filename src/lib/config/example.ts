@@ -1,4 +1,4 @@
-import type { Config } from '$lib/config/_loader'
+import type { Config } from '#lib/config/_loader.ts'
 import { examplePals } from './example.pals'
 
 import {
@@ -9,7 +9,7 @@ import {
   faSteam
 } from '@fortawesome/free-brands-svg-icons'
 import { faSquareRss } from '@fortawesome/free-solid-svg-icons'
-import { fabCustomOsu } from '$lib/utils/custom-icons.svelte'
+import { fabCustomOsu } from '#lib/utils/custom-icons.svelte.ts'
 
 const siteconfig: Config = {
   profile: {

@@ -1,4 +1,4 @@
-import themeTemplateUrl from '$lib/styles/giscus-theme.css?url'
+import themeTemplateUrl from '#lib/styles/giscus-theme.css?url'
 
 const TOKEN_PROPERTIES = {
   INK: '--ink',

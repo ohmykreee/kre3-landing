@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolve } from '$app/paths'
-  import { siteconfig } from '$lib/config/_loader'
-  import Lightbox from '$lib/components/Lightbox.svelte'
+  import { siteconfig } from '#lib/config/_loader.ts'
+  import Lightbox from '#lib/components/Lightbox.svelte'
   import type { PageData } from './$types'
 
   let { data }: { data: PageData } = $props()

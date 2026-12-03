@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { siteconfig } from '$lib/config/_loader'
-  import Pal from '$lib/components/Pal.svelte'
+  import { siteconfig } from '#lib/config/_loader.ts'
+  import Pal from '#lib/components/Pal.svelte'
 </script>
 
 <div class="pals">
