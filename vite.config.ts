@@ -25,7 +25,8 @@ const target = () => {
 
 export default defineConfig({
   plugins: [
-    staticCopy(),
+    // The selected config's own `static` directory (`#site-config` sits next to it).
+    staticCopy({ from: path.join(path.dirname(target()), 'static') }),
     remoteAssets({
       assetsDir: 'static/assets',
       resolveMode: 'relative',

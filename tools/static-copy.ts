@@ -2,10 +2,6 @@ import { createReadStream, cpSync, existsSync, statSync } from 'fs'
 import path from 'path'
 import type { Plugin, ResolvedConfig } from 'vite'
 
-export interface StaticCopyOptions {
-  dest?: string
-}
-
 const MIME_TYPES: Record<string, string> = {
   txt: 'text/plain; charset=utf-8',
   html: 'text/html; charset=utf-8',
@@ -36,22 +32,17 @@ const MIME_TYPES: Record<string, string> = {
   ogg: 'audio/ogg'
 }
 
-function resolveSource(root: string) {
-  const defaultDir = path.resolve(root, 'src/lib/config/default/static')
-  if (process.env.MODE !== 'test' && existsSync(defaultDir)) return defaultDir
-
-  const exampleDir = path.resolve(root, 'src/lib/config/static')
-  return existsSync(exampleDir) ? exampleDir : null
+export interface StaticCopyOptions {
+  /** Directory whose files are copied over the project's `static/` files (root-relative). */
+  from: string
 }
 
-export function staticCopy(options: StaticCopyOptions = {}): Plugin[] {
-  const { dest = 'build' } = options
-  let root = process.cwd()
+export function staticCopy({ from }: StaticCopyOptions): Plugin[] {
   let source: string | null = null
 
   const resolve = (config: ResolvedConfig) => {
-    root = config.root
-    source = resolveSource(config.root)
+    const dir = path.resolve(config.root, from)
+    source = existsSync(dir) ? dir : null
   }
 
   const serve: Plugin = {
@@ -104,9 +95,13 @@ export function staticCopy(options: StaticCopyOptions = {}): Plugin[] {
     closeBundle: {
       sequential: true,
       handler() {
-        if (!this.environment.config.build.ssr || !source) return
+        // Copy into the client build output (`.svelte-kit/output/client`), not into the
+        // final `build` directory: the adapter deletes and recreates that directory from
+        // the client output afterwards. Writing here makes the config's static files win
+        // over the project's `static/` files with the same name (e.g. `llms.txt`).
+        if (this.environment.config.build.ssr || !source) return
 
-        const outDir = path.resolve(root, dest)
+        const outDir = this.environment.config.build.outDir
         if (!existsSync(outDir)) return
 
         cpSync(source, outDir, { recursive: true, force: true })
