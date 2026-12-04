@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit'
-import { siteconfig } from '$lib/config/_loader'
+import { siteconfig } from '#lib/config/_loader.ts'
 import type { EntryGenerator, PageServerLoad } from './$types'
 
 // Every collection is a real, prerendered page: the archive links between them

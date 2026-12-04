@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { siteconfig } from '$lib/config/_loader'
-  import { getTerminal } from '$lib/utils/get-page-state.svelte'
+  import { siteconfig } from '#lib/config/_loader.ts'
+  import { getTerminal } from '#lib/utils/get-page-state.svelte.ts'
+  import Html from '#lib/components/Html.svelte'
   import { flip } from 'svelte/animate'
   import { cubicOut } from 'svelte/easing'
 
@@ -53,7 +54,7 @@
   <div class="inner">
     <p class="copy">
       © 2021-{new Date().getFullYear()}
-      {@html siteconfig.profile.name}. All rights reserved.
+      <Html html={siteconfig.profile.name} />. All rights reserved.
     </p>
     <a
       class="source"

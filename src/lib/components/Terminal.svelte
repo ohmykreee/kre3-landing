@@ -4,10 +4,10 @@
   import type { Snippet } from 'svelte'
   import { fade } from 'svelte/transition'
 
-  import { genie } from '$lib/utils/genie-effect.svelte'
-  import { createDrag } from '$lib/utils/use-drag.svelte'
-  import { createTorch } from '$lib/utils/use-torch-effect.svelte'
-  import { getTerminal, getBg, sectionMeta, sections } from '$lib/utils/get-page-state.svelte'
+  import { genie } from '#lib/utils/genie-effect.svelte.ts'
+  import { createDrag } from '#lib/utils/use-drag.svelte.ts'
+  import { createTorch } from '#lib/utils/use-torch-effect.svelte.ts'
+  import { getTerminal, getBg, sectionMeta, sections } from '#lib/utils/get-page-state.svelte.ts'
 
   interface Props {
     children: Snippet<[]>

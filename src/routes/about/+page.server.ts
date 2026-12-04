@@ -1,5 +1,5 @@
-import { siteconfig } from '$lib/config/_loader'
-import { parseArticleToc } from '$lib/components/Article.svelte'
+import { siteconfig } from '#lib/config/_loader.ts'
+import { parseArticleToc } from '#lib/components/Article.svelte'
 import type { PageServerLoad } from './$types'
 
 // Runs during prerender (see src/routes/+layout.ts). The parser is exported from

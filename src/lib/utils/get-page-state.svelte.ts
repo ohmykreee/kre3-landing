@@ -1,41 +1,32 @@
-import type { Pathname } from '$app/types'
-import { siteconfig } from '$lib/config/_loader'
+import type { Path } from '$app/types'
+import { siteconfig } from '#lib/config/_loader.ts'
 
 export interface getBg {
   index: number
   readonly maxIndex: number
 }
-
-export const getBg: getBg = $state({
-  index: 0,
-  maxIndex: siteconfig.profile.bg.length - 1
-})
-
+export const getBg: getBg = $state({ index: 0, maxIndex: siteconfig.profile.bg.length - 1 })
 export interface getTerminal {
   isClosed: boolean
 }
-
-export const getTerminal: getTerminal = $state({
-  isClosed: false
-})
-
+export const getTerminal: getTerminal = $state({ isClosed: false })
 export interface Section {
   name: string
-  route: Pathname
+  route: Path
 }
 
 /** Single source of truth for the four workbench sections. */
 export const sections: Section[] = [
-  { name: 'Home', route: '/' },
-  { name: 'Folio', route: '/folio' },
-  { name: 'About', route: '/about' },
-  { name: 'Pals', route: '/pals' }
+  { name: 'Home', route: '' },
+  { name: 'Folio', route: 'folio' },
+  { name: 'About', route: 'about' },
+  { name: 'Pals', route: 'pals' }
 ]
 
 export interface SectionMeta {
   index: number
   name: string
-  route: Pathname
+  route: Path
 }
 
 /**
@@ -45,12 +36,12 @@ export interface SectionMeta {
  */
 export function sectionMeta(pathname: string): SectionMeta {
   const index = sections.findIndex((section) =>
-    section.route === '/'
+    section.route === ''
       ? pathname === '/'
-      : pathname === section.route || pathname.startsWith(`${section.route}/`)
+      : pathname === `/${section.route}` || pathname.startsWith(`/${section.route}/`)
   )
   if (index === -1) {
-    return { index: -1, name: '404', route: pathname as Pathname }
+    return { index: -1, name: '404', route: pathname.slice(1) as Path }
   }
   return { index, ...sections[index] }
 }
